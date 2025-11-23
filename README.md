@@ -1,5 +1,3 @@
-# Simple SwiftUI Router
-
 A lightweight navigation router for SwiftUI using `@Observable`, `NavigationStack`, and `NavigationPath`.
 
 ## Features
