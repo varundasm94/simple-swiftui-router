@@ -9,31 +9,29 @@ import SwiftUI
 
 struct SettingsView: View {
     var body: some View {
-        NavigationStack {
-            List {
-                Section {
-                    Label("About", systemImage: "info.circle")
-                    Label("Privacy Policy", systemImage: "hand.raised")
+        List {
+            Section {
+                Label("About", systemImage: "info.circle")
+                Label("Privacy Policy", systemImage: "hand.raised")
+            }
+            
+            Section {
+                HStack {
+                    Text("App Version")
+                    Spacer()
+                    Text("1.0")
+                        .foregroundColor(.secondary)
                 }
                 
-                Section {
-                    HStack {
-                        Text("App Version")
-                        Spacer()
-                        Text("1.0")
-                            .foregroundColor(.secondary)
-                    }
-                    
-                    HStack {
-                        Text("Developer")
-                        Spacer()
-                        Text("HabitTracker")
-                            .foregroundColor(.secondary)
-                    }
+                HStack {
+                    Text("Developer")
+                    Spacer()
+                    Text("HabitTracker")
+                        .foregroundColor(.secondary)
                 }
             }
-            .navigationTitle("Settings")
         }
+        .navigationTitle("Settings")
     }
 }
 

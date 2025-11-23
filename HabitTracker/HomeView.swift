@@ -8,28 +8,33 @@
 import SwiftUI
 
 struct HomeView: View {
-    @StateObject private var viewModel = HomeViewModel()
-    @State private var showingAddHabit = false
+    var body: some View {
+        HomeViewContent()
+            .router()
+    }
+}
+
+private struct HomeViewContent: View {
+    @Environment(Router.self) private var router
+    @EnvironmentObject private var viewModel: HomeViewModel
     
     var body: some View {
-        NavigationStack {
-            List(viewModel.habits) { habit in
+        List(viewModel.habits) { habit in
+            Button {
+                router.navigateToEditHabit(habit)
+            } label: {
                 Text(habit.name)
                     .font(.body)
+                    .foregroundColor(.primary)
             }
-            .navigationTitle("Habits")
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button {
-                        showingAddHabit = true
-                    } label: {
-                        Image(systemName: "plus")
-                    }
-                }
-            }
-            .sheet(isPresented: $showingAddHabit) {
-                AddHabitView { habitName in
-                    viewModel.addHabit(name: habitName)
+        }
+        .navigationTitle("Habits")
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button {
+                    router.navigateToAddHabit()
+                } label: {
+                    Image(systemName: "plus")
                 }
             }
         }

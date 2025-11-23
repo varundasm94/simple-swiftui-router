@@ -25,4 +25,10 @@ class HomeViewModel: ObservableObject {
         let newHabit = Habit(name: name)
         habits.append(newHabit)
     }
+    
+    func updateHabit(_ habit: Habit, newName: String) {
+        if let index = habits.firstIndex(where: { $0.id == habit.id }) {
+            habits[index].name = newName
+        }
+    }
 }

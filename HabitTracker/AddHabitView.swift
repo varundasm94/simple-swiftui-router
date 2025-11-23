@@ -8,33 +8,29 @@
 import SwiftUI
 
 struct AddHabitView: View {
-    @Environment(\.dismiss) private var dismiss
+    @Environment(Router.self) private var router
     @State private var habitName = ""
     
-    let onSave: (String) -> Void
-    
     var body: some View {
-        NavigationStack {
-            Form {
-                Section {
-                    TextField("Habit Name", text: $habitName)
+        Form {
+            Section {
+                TextField("Habit Name", text: $habitName)
+            }
+        }
+        .navigationTitle("New Habit")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button("Cancel") {
+                    router.pop()
                 }
             }
-            .navigationTitle("New Habit")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    Button("Cancel") {
-                        dismiss()
-                    }
+            
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button("Save") {
+                    saveHabit()
                 }
-                
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Save") {
-                        saveHabit()
-                    }
-                    .disabled(habitName.trimmingCharacters(in: .whitespaces).isEmpty)
-                }
+                .disabled(habitName.trimmingCharacters(in: .whitespaces).isEmpty)
             }
         }
     }
@@ -43,13 +39,9 @@ struct AddHabitView: View {
         let trimmedName = habitName.trimmingCharacters(in: .whitespaces)
         guard !trimmedName.isEmpty else { return }
         
-        onSave(trimmedName)
-        dismiss()
-    }
-}
-
-#Preview {
-    AddHabitView { name in
-        print("Saved habit: \(name)")
+        // TODO: Save to API or Core Data
+        print("💾 Saving habit to API: \(trimmedName)")
+        
+        router.popToRoot()
     }
 }
